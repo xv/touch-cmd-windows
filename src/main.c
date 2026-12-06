@@ -36,8 +36,7 @@
 "SYNTAX\n\
     touch [OPTION]... FILE...\n\n\
 DESCRIPTION\n\
-    Updates the access and modification timestamps of each file specified by the\n\
-    FILE argument to the current time of day.\n\n\
+    Updates the timestamps of each FILE to the current time or a specified time.\n\n\
     The -a and -m flags are set by default.\n\n\
 OPTIONS\n\
     -C          Change only the creation timestamp. The last access and last\n\
