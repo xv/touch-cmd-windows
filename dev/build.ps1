@@ -6,29 +6,15 @@
 # vswhere.exe requires Visual Studio/Build Tools 2017 and later
  
 param (
-    [string]$c = "release",
-    [string]$p = "x64",
-    [string]$v = "minimal"
+    [ValidateSet("debug", "release")]
+    [string]$Configuration = "release",
+
+    [ValidateSet("x86", "x64", "arm64")]
+    [string]$Platform = "x64",
+
+    [ValidateSet("quiet", "minimal", "normal", "detailed", "diagnostic")]
+    [string]$BuildVerbosity = "minimal"
 )
-
-$configure = ("debug", "release")
-$platforms = ("x86", "x64", "arm64")
-$verbosity = ("quiet", "minimal", "normal", "detailed", "diagnostic")
-
-if (!($configure -contains $c)) {
-    Write-Host "-c must be one of [$($configure -join ', ')]." -f Red
-    Exit 1
-}
-
-if (!($platforms -contains $p)) {
-    Write-Host "-p must be one of [$($platforms -join ', ')]." -f Red
-    Exit 1
-}
-
-if (!($verbosity -contains $v)) {
-    Write-Host "-v must be one of [$($verbosity -join ', ')]." -f Red
-    Exit 1
-}
 
 $vsLocatorPath = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
 
@@ -73,10 +59,10 @@ Enter-VsDevShell `
     -SkipAutomaticLocation `
     -DevCmdArguments "-arch=x64 -no_logo"
 
-Write-Host "Creating a $c build for $p..." -f Blue
+Write-Host "Creating a $Configuration build for $Platform..." -f Blue
 
-MSBuild -nologo -verbosity:$v -noWarn:C5105 `
-    "..\visualstudio\touch.sln" `
-    "/p:configuration=$c" `
-    "/p:platform=$p" `
+MSBuild -nologo -verbosity:$BuildVerbosity -noWarn:C5105 `
+    "..\visualstudio\touch.slnx" `
+    "/p:configuration=$Configuration" `
+    "/p:platform=$Platform" `
     "/t:clean;restore;build"
