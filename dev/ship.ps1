@@ -5,13 +5,6 @@ param (
     [string]$Platform = "x64"
 )
 
-$platforms = ("x86", "x64", "arm64")
-
-if (!($platforms -contains $Platform)) {
-    Write-Host "-p must be one of [$($platforms -join ", ")]." -f Red
-    Exit 1
-}
-
 $exeDirName = if ($Platform -eq "x86") { "Win32" } else { $Platform }
 $exePath = "..\visualstudio\release\$exeDirName\touch.exe"
 
