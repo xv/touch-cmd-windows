@@ -4,5 +4,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="touch.vcxproj" />
+  <Project Path="touch.vcxproj" Id="7debf5ae-c3bd-4408-b2d4-82f734911ebd" />
 </Solution>

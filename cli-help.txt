@@ -2,7 +2,7 @@ SYNTAX
     touch [OPTION]... FILE...
 
 DESCRIPTION
-    Updates the timestamps of each FILE to the current time or a specified time.
+    Updates the timestamps of each FILE to the current or specified time.
 
     The -a and -m flags are set by default.
 

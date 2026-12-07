@@ -47,10 +47,16 @@
     <ClInclude Include="..\src\timeparse.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="..\src\usage.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="..\src\touch.rc">
       <Filter>Resource Files</Filter>
     </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="..\cli-help.txt" />
   </ItemGroup>
 </Project>

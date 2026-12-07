@@ -258,10 +258,39 @@
     <ClInclude Include="..\src\errmsg.h" />
     <ClInclude Include="..\src\getopt.h" />
     <ClInclude Include="..\src\timeparse.h" />
+    <ClInclude Include="..\src\usage.h" />
     <ClInclude Include="..\src\version.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="..\src\touch.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="..\cli-help.txt">
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)..\dev\help2cstr.ps1" -InputFile "$(ProjectDir)..\cli-help.txt" -OutputFile "$(ProjectDir)..\src\usage.h"</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(ProjectDir)..\src\usage.h</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(ProjectDir)..\dev\help2cstr.ps1</AdditionalInputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)..\dev\help2cstr.ps1" -InputFile "$(ProjectDir)..\cli-help.txt" -OutputFile "$(ProjectDir)..\src\usage.h"</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(ProjectDir)..\src\usage.h</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(ProjectDir)..\dev\help2cstr.ps1</AdditionalInputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)..\dev\help2cstr.ps1" -InputFile "$(ProjectDir)..\cli-help.txt" -OutputFile "$(ProjectDir)..\src\usage.h"</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">$(ProjectDir)..\src\usage.h</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">$(ProjectDir)..\dev\help2cstr.ps1</AdditionalInputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)..\dev\help2cstr.ps1" -InputFile "$(ProjectDir)..\cli-help.txt" -OutputFile "$(ProjectDir)..\src\usage.h"</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">$(ProjectDir)..\src\usage.h</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">$(ProjectDir)..\dev\help2cstr.ps1</AdditionalInputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)..\dev\help2cstr.ps1" -InputFile "$(ProjectDir)..\cli-help.txt" -OutputFile "$(ProjectDir)..\src\usage.h"</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(ProjectDir)..\src\usage.h</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(ProjectDir)..\dev\help2cstr.ps1</AdditionalInputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)..\dev\help2cstr.ps1" -InputFile "$(ProjectDir)..\cli-help.txt" -OutputFile "$(ProjectDir)..\src\usage.h"</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(ProjectDir)..\src\usage.h</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(ProjectDir)..\dev\help2cstr.ps1</AdditionalInputs>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Generating usage.h</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Generating usage.h</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">Generating usage.h</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">Generating usage.h</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Generating usage.h</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Generating usage.h</Message>
+    </CustomBuild>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
