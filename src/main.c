@@ -128,7 +128,7 @@ static const TCHAR *get_name(const TCHAR *path) {
  * @return
  * true if the flags were successfully parsed; false otherwise.
  */
-static bool parse_env_timestamp_flags(const TCHAR *str, FileTimeFlags *flags) {
+static bool parse_env_file_time_flags(const TCHAR *str, FileTimeFlags *flags) {
     assert(str && flags);
 
     FileTimeFlags result = 0;
@@ -169,7 +169,7 @@ static bool parse_env_timestamp_flags(const TCHAR *str, FileTimeFlags *flags) {
  * true if the environment variable is not set, or set and contains valid flag
  * values; false otherwise.
  */
-static bool load_env_timestamp_flags(FileTimeFlags *flags) {
+static bool load_env_file_time_flags(FileTimeFlags *flags) {
     assert(flags);
 
     const TCHAR *env = _tgetenv(_T(ENV_FILE_TIME_FLAGS));
@@ -180,7 +180,7 @@ static bool load_env_timestamp_flags(FileTimeFlags *flags) {
 
     FileTimeFlags parsed_flags = 0;
 
-    if (!parse_env_timestamp_flags(env, &parsed_flags)) {
+    if (!parse_env_file_time_flags(env, &parsed_flags)) {
         return false;
     }
 
@@ -658,7 +658,7 @@ int _tmain(int argc, TCHAR **argv) {
         }
     }
 
-    if (ft_flags == 0 && !load_env_timestamp_flags(&ft_flags)) {
+    if (ft_flags == 0 && !load_env_file_time_flags(&ft_flags)) {
         // Better to die loudly here than to quietly override the user's intent
         die(true, _T("%s: Environment variable %s contains an invalid value.\n"),
             prog_name, _T(ENV_FILE_TIME_FLAGS));
