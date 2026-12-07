@@ -46,7 +46,8 @@ $ver = Get-SoftwareVersion
 $filesToZip = @(
     $exePath,
     "..\share\scripts\*",
-    "..\LICENSE"
+    "..\LICENSE",
+    "..\README.md"
 )
 
 $zipOutPath = "touch-$ver-$p.zip"
