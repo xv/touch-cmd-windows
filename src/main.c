@@ -33,6 +33,8 @@
 #error "Unsupported architecture"
 #endif
 
+#define ENV_FILE_TIME_FLAGS "TOUCH_FILE_TIME_FLAGS"
+
 typedef enum timestamp_zone {
     TS_ZONE_LOCAL,
     TS_ZONE_UTC
@@ -110,6 +112,80 @@ static void print_version_info(void) {
 static const TCHAR *get_name(const TCHAR *path) {
     const TCHAR *name = _tcsrchr(path, '\\');
     return name ? (name + 1) : path;
+}
+
+/*!
+ * @brief
+ * Parses a given string and translates it into a FileTimeFlags value.
+ *
+ * @param str
+ * The string to parse, which must be a semicolon-separated list of the
+ * case-insensitive values "Creation", "LastAccess", and "LastWrite".
+ *
+ * @param flags
+ * Pointer to a FileTimeFlags variable to receive the parsed flags.
+ *
+ * @return
+ * true if the flags were successfully parsed; false otherwise.
+ */
+static bool parse_env_timestamp_flags(const TCHAR *str, FileTimeFlags *flags) {
+    assert(str && flags);
+
+    FileTimeFlags result = 0;
+
+    while (*str) {
+        size_t len = _tcscspn(str, _T(";"));
+
+        if (len == 0) {
+            str++;
+            continue;
+        }
+
+        if (len == 8 && _tcsnicmp(str, _T("Creation"), len) == 0) {
+            result |= FT_CREATION;
+        } else if (len == 9 && _tcsnicmp(str, _T("LastWrite"), len) == 0) {
+            result |= FT_WRITE;
+        } else if (len == 10 && _tcsnicmp(str, _T("LastAccess"), len) == 0) {
+            result |= FT_ACCESS;
+        } else {
+            return false;
+        }
+
+        str += len;
+    }
+
+    *flags = result;
+    return true;
+}
+
+/*!
+ * @brief
+ * Loads file timestamp flags from the dedicated environment variable.
+ *
+ * @param flags
+ * Pointer to a FileTimeFlags variable to receive the loaded flags.
+ *
+ * @return
+ * true if the environment variable is not set, or set and contains valid flag
+ * values; false otherwise.
+ */
+static bool load_env_timestamp_flags(FileTimeFlags *flags) {
+    assert(flags);
+
+    const TCHAR *env = _tgetenv(_T(ENV_FILE_TIME_FLAGS));
+
+    if (!env || !*env) {
+        return true;
+    }
+
+    FileTimeFlags parsed_flags = 0;
+
+    if (!parse_env_timestamp_flags(env, &parsed_flags)) {
+        return false;
+    }
+
+    *flags |= parsed_flags;
+    return true;
 }
 
 /*!
@@ -582,17 +658,20 @@ int _tmain(int argc, TCHAR **argv) {
         }
     }
 
-    // Activate both flags if none are specified in options
-    if (!(ft_flags & (FT_CREATION | FT_ACCESS | FT_WRITE))) {
-        ft_flags |= (FT_ACCESS | FT_WRITE);
+    if (ft_flags == 0 && !load_env_timestamp_flags(&ft_flags)) {
+        // Better to die loudly here than to quietly override the user's intent
+        die(true, _T("%s: Environment variable %s contains an invalid value.\n"),
+            prog_name, _T(ENV_FILE_TIME_FLAGS));
+    }
+    
+    if (ft_flags == 0) {
+        ft_flags = FT_ACCESS | FT_WRITE;
     }
 
-    // Didn't receive any files to touch
     if (opt_index == argc) {
         die(true, _T("%s: Missing file operand.\n"), prog_name);
     }
 
-    // Process time adjustment offset
     if (offset_input) {
         int offset;
 

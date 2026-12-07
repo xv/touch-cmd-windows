@@ -8,16 +8,17 @@
     touch [OPTION]... FILE...\n\n\
 DESCRIPTION\n\
     Updates the timestamps of each FILE to the current or specified time.\n\n\
-    The -a and -m flags are set by default.\n\n\
+    The -a and -m options are set by default. Refer to the ENVIRONMENT section\n\
+    below for information on how to change the this behavior.\n\n\
 OPTIONS\n\
     -C          Change only the creation timestamp. The last access and last\n\
-                write timestamps are not affected unless -a and -m flags are\n\
+                write timestamps are not affected unless -a and -m options are\n\
                 also set.\n\n\
     -a          Change only the last access timestamp. The creation and last\n\
-                access timestamps are not affected unless -C and -m flags are\n\
+                access timestamps are not affected unless -C and -m options are\n\
                 also set.\n\n\
     -m          Change only the last write timestamp. The creation and last\n\
-                write timestamps are not affected unless -C and -a flags are\n\
+                write timestamps are not affected unless -C and -a options are\n\
                 also set.\n\n\
     -c          Do not create FILE if it does not exist.\n\n\
     -d          Do not dereference symbolic links. If FILE is a symbolic link,\n\
@@ -71,7 +72,23 @@ OPTIONS\n\
                 If the time is omitted, midnight local time is assumed.\n\n\
     -h          Display this help information and exit.\n\n\
     -v          Display version information and exit.\n\n\
-Source code:\n\
-https://github.com/xv/touch-cmd-windows"
+ENVIRONMENT\n\
+    TOUCH_FILE_TIME_FLAGS\n\
+        A semicolon-delimited list of case-insensitive values specifying\n\
+        which timestamps to update by default when no timestamp selection\n\
+        options are specified on the command line.\n\n\
+        Command-line timestamp selection options take precedence over this\n\
+        environment variable. If no timestamp selection options are specified,\n\
+        the environment variable is used. If it is unset, empty, or contains\n\
+        only delimiters, the program's built-in defaults apply.\n\n\
+        Valid values:\n\n\
+            Creation      Equivalent to the -C option.\n\
+            LastAccess    Equivalent to the -a option.\n\
+            LastWrite     Equivalent to the -m option.\n\n\
+        Example:\n\n\
+            TOUCH_FILE_TIME_FLAGS=Creation;LastAccess;LastWrite\n\n\
+REPOSITORY\n\
+    touch is an open-source utility. Its source code is available at\n\
+    https://github.com/xv/touch-cmd-windows"
 
 #endif // USAGE_H
