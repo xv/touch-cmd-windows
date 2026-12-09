@@ -4,8 +4,10 @@ SYNTAX
 DESCRIPTION
     Updates the timestamps of each FILE to the current or specified time.
 
+    A FILE that does not exist is created empty.
+
     The -a and -m options are set by default. Refer to the ENVIRONMENT section
-    below for information on how to change the this behavior.
+    below for information on how to change this behavior.
 
 OPTIONS
     -C          Change only the creation timestamp. The last access and last

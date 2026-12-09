@@ -8,8 +8,9 @@
     touch [OPTION]... FILE...\n\n\
 DESCRIPTION\n\
     Updates the timestamps of each FILE to the current or specified time.\n\n\
+    A FILE that does not exist is created empty.\n\n\
     The -a and -m options are set by default. Refer to the ENVIRONMENT section\n\
-    below for information on how to change the this behavior.\n\n\
+    below for information on how to change this behavior.\n\n\
 OPTIONS\n\
     -C          Change only the creation timestamp. The last access and last\n\
                 write timestamps are not affected unless -a and -m options are\n\
