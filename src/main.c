@@ -583,7 +583,7 @@ static noreturn void die(bool print_help_hint, const TCHAR *fmt, ...) {
     va_end(args);
 
     if (print_help_hint) {
-        _tprintf(_T("Try '%s -h' to show help information.\n"), prog_name);
+        _ftprintf(stderr, _T("Try '%s -h' to show help information.\n"), prog_name);
     }
 
     console_close(console);
