@@ -78,7 +78,7 @@ const FILETIME ft_preserved = {
 };
 
 static const TCHAR *prog_name;
-static Console *console;
+static Console console;
 
 /*!
  * @brief
@@ -576,7 +576,7 @@ static noreturn void die(bool print_help_hint, const TCHAR *fmt, ...) {
 
     va_start(args, fmt);
 
-    console_vfprintf_color(console,
+    console_vfprintf_color(&console,
         CONSOLE_COLOR_NONE, CONSOLE_COLOR_RED,
         stderr, fmt, args);
 
@@ -586,15 +586,14 @@ static noreturn void die(bool print_help_hint, const TCHAR *fmt, ...) {
         _ftprintf(stderr, _T("Try '%s -h' to show help information.\n"), prog_name);
     }
 
-    console_close(console);
-
     exit(EXIT_FAILURE);
 }
 
 int _tmain(int argc, TCHAR **argv) {
     SetConsoleOutputCP(1252);
 
-    console = console_open();
+    console_init(&console);
+
     prog_name = get_name(argv[0]);
 
     // Store option arguments to process later before touching
@@ -632,7 +631,6 @@ int _tmain(int argc, TCHAR **argv) {
                 break;
             case 'h':
                 print_usage_info();
-                console_close(console);
                 exit(EXIT_SUCCESS);
             case 'm':
                 ft_flags |= FT_WRITE;
@@ -645,7 +643,6 @@ int _tmain(int argc, TCHAR **argv) {
                 break;
             case 'v':
                 print_version_info();
-                console_close(console);
                 exit(EXIT_SUCCESS);
             default:
                 if (opt_error == GETOPT_ERR_OPT_UNKNOWN) {
@@ -725,12 +722,10 @@ int _tmain(int argc, TCHAR **argv) {
 
         if (!ok) {
             TCHAR *err_msg = get_win32_last_error_msg();
-            console_printf_error(console, _T("%s: Could not open '%s' - %s"), prog_name, argv[opt_index], err_msg);
+            console_printf_error(&console, _T("%s: Could not open '%s' - %s"), prog_name, argv[opt_index], err_msg);
             HeapFree(GetProcessHeap(), 0, err_msg);
         };
     }
-
-    console_close(console);
 
     return all_ok ? EXIT_SUCCESS : EXIT_FAILURE;
 }

@@ -22,7 +22,6 @@
 typedef struct console {
     HANDLE handle;
     WORD attributes;
-    bool is_tty;
 } Console;
 
 /*!
@@ -52,45 +51,18 @@ typedef enum console_color {
 
 /*!
  * @brief
- * Opens the console and retrieves default attributes.
+ * Initializes a Console by retrieving the its handle and its current attributes.  
+ *
+ * @param console
+ * Pointer to a Console.
  *
  * @return
- * Pointer to a new Console instance, or NULL on allocation failure.
+ * true on success; false otherwise.
  */
-Console *console_open(void);
-
-/*!
- * @brief
- * Restores original console attributes and frees the instance.
- *
- * @param console
- * Console instance to close. If NULL, no action is taken.
- */
-void console_close(Console *console);
-
-/*!
- * @brief
- * Sets the foreground and background colors of the console output.
- *
- * @param bg
- * The desired background color to set.
- * 
- * @param fg
- * The desired foreground color to set.
- */
-void console_set_colors(Console *console, ConsoleColor bg, ConsoleColor fg);
-
-/*!
- * @brief
- * Restores the console's initial color attributes.
- *
- * @param console
- * Console instance.
- */
-void console_reset_colors(Console *console);
+bool console_init(Console *console);
 
 int console_vfprintf_color(
-    Console *console, ConsoleColor bg, ConsoleColor fg,
+    const Console *console, ConsoleColor bg, ConsoleColor fg,
     FILE *stream, _Printf_format_string_ const TCHAR *fmt, va_list args);
 
 /*!
@@ -98,7 +70,7 @@ int console_vfprintf_color(
  * Prints formatted text with the specified background and foreground colors.
  *
  * @param console
- * Console instance.
+ * Pointer to a Console.
  *
  * @param bg
  * The background color of the text.
@@ -116,7 +88,7 @@ int console_vfprintf_color(
  * Number of characters printed.
  */
 int console_fprintf_color(
-    Console *console, ConsoleColor bg, ConsoleColor fg,
+    const Console *console, ConsoleColor bg, ConsoleColor fg,
     FILE *stream, _Printf_format_string_ const TCHAR *fmt, ...);
 
 /*!
@@ -124,7 +96,7 @@ int console_fprintf_color(
  * Prints a formatted error message in red foreground to stderr.
  *
  * @param console
- * Console instance.
+ * Pointer to a Console.
  * 
  * @param fmt
  * Format string.
@@ -133,6 +105,6 @@ int console_fprintf_color(
  * Number of characters printed.
  */
 int console_printf_error(
-    Console *console, _Printf_format_string_ const TCHAR *fmt, ...);
+    const Console *console, _Printf_format_string_ const TCHAR *fmt, ...);
 
 #endif // CONSOLE_H

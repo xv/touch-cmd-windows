@@ -12,44 +12,45 @@
 #define FG_MASK (FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE | FOREGROUND_INTENSITY)
 #define BG_MASK (BACKGROUND_RED | BACKGROUND_GREEN | BACKGROUND_BLUE | BACKGROUND_INTENSITY)
 
-Console *console_open(void) {
-    Console *console = calloc(1, sizeof(Console));
+bool console_init(Console *console) {
     if (!console) {
-        return NULL;
+        return false;
     }
 
-    HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
-    if (!h || h == INVALID_HANDLE_VALUE) {
-        return console;
-    }
+    console->handle = NULL;
+    console->attributes = 0;
 
-    console->handle = h;
+    HANDLE handle = GetStdHandle(STD_OUTPUT_HANDLE);
+    if (!handle || handle == INVALID_HANDLE_VALUE) {
+        return false;
+    }
 
     CONSOLE_SCREEN_BUFFER_INFO csbi;
-    if (!GetConsoleScreenBufferInfo(h, &csbi)) {
-        return console;
+    if (!GetConsoleScreenBufferInfo(handle, &csbi)) {
+        return false;
     }
 
-    console->is_tty = true;
+    console->handle = handle;
     console->attributes = csbi.wAttributes;
 
-    return console;
+    return true;
 }
 
-void console_close(Console *console) {
-    if (!console) {
-        return;
-    }
-
-    if (console->is_tty) {
-        SetConsoleTextAttribute(console->handle, console->attributes);
-    }
-
-    free(console);
-}
-
-void console_set_colors(Console *console, ConsoleColor bg, ConsoleColor fg) {
-    if (!console || !console->is_tty) {
+/*!
+ * @brief
+ * Sets the foreground and background colors of the console output.
+ *
+ * @param console
+ * Pointer to a Console.
+ * 
+ * @param bg
+ * The desired background color to set.
+ *
+ * @param fg
+ * The desired foreground color to set.
+ */
+static void console_set_colors(const Console *console, ConsoleColor bg, ConsoleColor fg) {
+    if (!console || !console->handle) {
         return;
     }
 
@@ -71,19 +72,11 @@ void console_set_colors(Console *console, ConsoleColor bg, ConsoleColor fg) {
     SetConsoleTextAttribute(console->handle, attrs);
 }
 
-void console_reset_colors(Console *console) {
-    if (!console || !console->is_tty) {
-        return;
-    }
-
-    SetConsoleTextAttribute(console->handle, console->attributes);
-}
-
 int console_vfprintf_color(
-    Console *console, ConsoleColor bg, ConsoleColor fg,
+    const Console *console, ConsoleColor bg, ConsoleColor fg,
     FILE *stream, _Printf_format_string_ const TCHAR *fmt, va_list args) {
 
-    if (!console || !console->is_tty) {
+    if (!console || !console->handle) {
         return _vftprintf(stream, fmt, args);
     }
 
@@ -97,7 +90,7 @@ int console_vfprintf_color(
 
     CONSOLE_SCREEN_BUFFER_INFO csbi;
     if (!GetConsoleScreenBufferInfo(console->handle, &csbi)) {
-        // Fallback
+        // Fallback to the original initialization attributes
         csbi.wAttributes = console->attributes;
     }
 
@@ -130,7 +123,7 @@ int console_vfprintf_color(
 }
 
 int console_fprintf_color(
-    Console *console, ConsoleColor bg, ConsoleColor fg,
+    const Console *console, ConsoleColor bg, ConsoleColor fg,
     FILE *stream, _Printf_format_string_ const TCHAR *fmt, ...) {
 
     va_list args;
@@ -144,7 +137,7 @@ int console_fprintf_color(
 }
 
 int console_printf_error(
-    Console *console, _Printf_format_string_ const TCHAR *fmt, ...) {
+    const Console *console, _Printf_format_string_ const TCHAR *fmt, ...) {
 
     va_list args;
     va_start(args, fmt);
