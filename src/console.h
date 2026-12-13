@@ -17,7 +17,7 @@
 
  /*!
   * @brief
-  * Represents a console instance.
+  * Represents a console with its handle and attributes.
   */
 typedef struct console {
     HANDLE handle;
@@ -61,34 +61,58 @@ typedef enum console_color {
  */
 bool console_init(Console *console);
 
+/*!
+ * @brief
+ * Prints formatted text with the specified foreground color.
+ * 
+ * @param console
+ * Pointer to a Console.
+ *
+ * @param foreground
+ * The foreground color of the text.
+ *
+ * @param stream
+ * Pointer to an output stream.
+ *
+ * @param fmt
+ * Format string.
+ * 
+ * @param args
+ * A va_list containing the format arguments.
+ * 
+ * @return
+ * Number of characters written on success; 0 if nothing was written; or a
+ * negative value on error.
+ */
 int console_vfprintf_color(
-    const Console *console, ConsoleColor bg, ConsoleColor fg,
+    const Console *console, ConsoleColor foreground,
     FILE *stream, _Printf_format_string_ const TCHAR *fmt, va_list args);
 
 /*!
  * @brief
- * Prints formatted text with the specified background and foreground colors.
+ * Prints formatted text with the specified foreground color.
  *
  * @param console
  * Pointer to a Console.
- *
- * @param bg
- * The background color of the text.
- *
- * @param fg
+ * 
+ * @param foreground
  * The foreground color of the text.
  * 
  * @param stream
- * Output stream.
- * 
+ * Pointer to an output stream.
+ *
  * @param fmt
  * Format string.
  *
+ * @param ...
+ * Arguments referenced by the format string.
+ * 
  * @return
- * Number of characters printed.
+ * Number of characters written on success; 0 if nothing was written; or a
+ * negative value on error.
  */
 int console_fprintf_color(
-    const Console *console, ConsoleColor bg, ConsoleColor fg,
+    const Console *console, ConsoleColor foreground,
     FILE *stream, _Printf_format_string_ const TCHAR *fmt, ...);
 
 /*!
@@ -101,8 +125,12 @@ int console_fprintf_color(
  * @param fmt
  * Format string.
  *
+ * @param ...
+ * Arguments referenced by the format string.
+ * 
  * @return
- * Number of characters printed.
+ * Number of characters written on success; 0 if nothing was written; or a
+ * negative value on error.
  */
 int console_printf_error(
     const Console *console, _Printf_format_string_ const TCHAR *fmt, ...);

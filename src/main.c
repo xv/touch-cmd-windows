@@ -575,11 +575,7 @@ static noreturn void die(bool print_help_hint, const TCHAR *fmt, ...) {
     va_list args;
 
     va_start(args, fmt);
-
-    console_vfprintf_color(&console,
-        CONSOLE_COLOR_NONE, CONSOLE_COLOR_RED,
-        stderr, fmt, args);
-
+    console_vfprintf_color(&console, CONSOLE_COLOR_RED, stderr, fmt, args);
     va_end(args);
 
     if (print_help_hint) {
