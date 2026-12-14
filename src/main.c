@@ -85,7 +85,7 @@ static Console console;
  * Prints program usage information.
  */
 static void print_usage_info(void) {
-    _putts(_T(PROGRAM_USAGE_SUMMARY));
+    console_fprintf(stdout, _T("%s\n"), _T(PROGRAM_USAGE_SUMMARY));
 }
 
 /*!
@@ -93,7 +93,7 @@ static void print_usage_info(void) {
  * Prints program version information.
  */
 static void print_version_info(void) {
-    _tprintf(_T("touch %s (%s)\n"), _T(VERSION_STR), _T(BUILD_PLAT));
+    console_fprintf(stdout, _T("touch %s (%s)\n"), _T(VERSION_STR), _T(BUILD_PLAT));
 }
 
 /*!
@@ -579,20 +579,21 @@ static noreturn void die(bool print_help_hint, const TCHAR *fmt, ...) {
     va_end(args);
 
     if (print_help_hint) {
-        _ftprintf(stderr, _T("Try '%s -h' to show help information.\n"), prog_name);
+        console_fprintf(stderr, _T("Try '%s -h' to show help information.\n"), prog_name);
     }
 
     exit(EXIT_FAILURE);
 }
 
 int _tmain(int argc, TCHAR **argv) {
+    #ifndef UNICODE
     SetConsoleOutputCP(1252);
+    #endif
 
     console_init(&console);
 
     prog_name = get_name(argv[0]);
 
-    // Store option arguments to process later before touching
     TCHAR *offset_input = NULL;
     TCHAR *stamp_input = NULL;
     TCHAR *stamp_ref_file_input = NULL;
@@ -653,7 +654,7 @@ int _tmain(int argc, TCHAR **argv) {
 
     if (ft_flags == 0 && !load_env_file_time_flags(&ft_flags)) {
         // Better to die loudly here than to quietly override the user's intent
-        die(true, _T("%s: Environment variable %s contains an invalid value.\n"),
+        die(true, _T("%s: Environment variable '%s' contains an invalid value.\n"),
             prog_name, _T(ENV_FILE_TIME_FLAGS));
     }
     
@@ -718,7 +719,11 @@ int _tmain(int argc, TCHAR **argv) {
 
         if (!ok) {
             TCHAR *err_msg = get_win32_last_error_msg();
-            console_printf_error(&console, _T("%s: Could not open '%s' - %s"), prog_name, argv[opt_index], err_msg);
+            console_fprintf_color(
+                &console, CONSOLE_COLOR_RED,
+                stderr,
+                _T("%s: Could not open '%s' - %s"),
+                prog_name, argv[opt_index], err_msg);
             HeapFree(GetProcessHeap(), 0, err_msg);
         };
     }

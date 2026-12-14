@@ -51,7 +51,7 @@ typedef enum console_color {
 
 /*!
  * @brief
- * Initializes a Console by retrieving the its handle and its current attributes.  
+ * Initializes a Console by retrieving the its handle and its current attributes.
  *
  * @param console
  * Pointer to a Console.
@@ -63,8 +63,32 @@ bool console_init(Console *console);
 
 /*!
  * @brief
- * Prints formatted text with the specified foreground color.
- * 
+ * Prints formatted text to \p stream.
+ *
+ * @details
+ * When writing directly to a console, text is written using the native Windows
+ * character representation. When output is redirected, Unicode builds convert
+ * the text to UTF-8 before writing.
+ *
+ * @param stream
+ * Pointer to an output stream.
+ *
+ * @param fmt
+ * Format string.
+ *
+ * @param args
+ * A va_list containing the format arguments.
+ *
+ * @return
+ * Number of TCHAR elements in the formatted output on success; 0 if the
+ * formatted output is empty; or -1 on error.
+ */
+int console_vfprintf(FILE *stream, _Printf_format_string_ const TCHAR *fmt, va_list args);
+
+/*!
+ * @brief
+ * Prints formatted text with the specified foreground color to \p stream.
+ *
  * @param console
  * Pointer to a Console.
  *
@@ -76,13 +100,13 @@ bool console_init(Console *console);
  *
  * @param fmt
  * Format string.
- * 
+ *
  * @param args
  * A va_list containing the format arguments.
- * 
+ *
  * @return
- * Number of characters written on success; 0 if nothing was written; or a
- * negative value on error.
+ * Number of TCHAR elements in the formatted output on success; 0 if the
+ * formatted output is empty; or -1 on error.
  */
 int console_vfprintf_color(
     const Console *console, ConsoleColor foreground,
@@ -90,14 +114,8 @@ int console_vfprintf_color(
 
 /*!
  * @brief
- * Prints formatted text with the specified foreground color.
+ * Prints formatted text to to \p stream.
  *
- * @param console
- * Pointer to a Console.
- * 
- * @param foreground
- * The foreground color of the text.
- * 
  * @param stream
  * Pointer to an output stream.
  *
@@ -106,33 +124,38 @@ int console_vfprintf_color(
  *
  * @param ...
  * Arguments referenced by the format string.
- * 
+ *
  * @return
- * Number of characters written on success; 0 if nothing was written; or a
- * negative value on error.
+ * Number of TCHAR elements in the formatted output on success; 0 if the
+ * formatted output is empty; or -1 on error.
  */
-int console_fprintf_color(
-    const Console *console, ConsoleColor foreground,
-    FILE *stream, _Printf_format_string_ const TCHAR *fmt, ...);
+int console_fprintf(FILE *stream, _Printf_format_string_ const TCHAR *fmt, ...);
 
 /*!
  * @brief
- * Prints a formatted error message in red foreground to stderr.
+ * Prints formatted text with the specified foreground color to \p stream.
  *
  * @param console
  * Pointer to a Console.
- * 
+ *
+ * @param foreground
+ * The foreground color of the text.
+ *
+ * @param stream
+ * Pointer to an output stream.
+ *
  * @param fmt
  * Format string.
  *
  * @param ...
  * Arguments referenced by the format string.
- * 
+ *
  * @return
- * Number of characters written on success; 0 if nothing was written; or a
- * negative value on error.
+ * Number of TCHAR elements in the formatted output on success; 0 if the
+ * formatted output is empty; or -1 on error.
  */
-int console_printf_error(
-    const Console *console, _Printf_format_string_ const TCHAR *fmt, ...);
+int console_fprintf_color(
+    const Console *console, ConsoleColor foreground,
+    FILE *stream, _Printf_format_string_ const TCHAR *fmt, ...);
 
 #endif // CONSOLE_H
