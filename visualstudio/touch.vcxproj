@@ -282,7 +282,7 @@
       <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)..\dev\help2cstr.ps1" -InputFile "$(ProjectDir)..\cli-help.txt" -OutputFile "$(ProjectDir)..\src\usage.h"</Command>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(ProjectDir)..\src\usage.h</Outputs>
       <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(ProjectDir)..\dev\help2cstr.ps1</AdditionalInputs>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)..\dev\help2cstr.ps1" -InputFile "$(ProjectDir)..\cli-help.txt" -OutputFile "$(ProjectDir)..\src\usage.h"</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)..\dev\help2cstr.ps1" -InputFile "$(ProjectDir)..\cli-help.txt" -OutputFile "$(ProjectDir)..\src\usage.h" -OutputFileNewlineFormat CRLF -MacroNewlineFormat CRLF</Command>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(ProjectDir)..\src\usage.h</Outputs>
       <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(ProjectDir)..\dev\help2cstr.ps1</AdditionalInputs>
       <Message Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Generating usage.h</Message>

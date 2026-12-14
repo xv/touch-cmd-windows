@@ -4,92 +4,92 @@
 #define USAGE_H
 
 #define PROGRAM_USAGE_SUMMARY \
-"SYNTAX\n\
-    touch [OPTION]... FILE...\n\n\
-DESCRIPTION\n\
-    Updates the timestamps of each FILE to the current or specified time.\n\n\
-    A FILE that does not exist is created empty.\n\n\
-    The -a and -m options are set by default. Refer to the ENVIRONMENT section\n\
-    below for information on how to change this behavior.\n\n\
-OPTIONS\n\
-    -C          Change only the creation timestamp. The last access and last\n\
-                write timestamps are not affected unless -a and -m options are\n\
-                also set.\n\n\
-    -a          Change only the last access timestamp. The creation and last\n\
-                access timestamps are not affected unless -C and -m options are\n\
-                also set.\n\n\
-    -m          Change only the last write timestamp. The creation and last\n\
-                write timestamps are not affected unless -C and -a options are\n\
-                also set.\n\n\
-    -c          Do not create FILE if it does not exist.\n\n\
-    -d          Do not dereference symbolic links. If FILE is a symbolic link,\n\
-                its timestamp will be changed rather than that of the file it\n\
-                refers to.\n\n\
-    -A OFFSET   Adjust the timestamps of FILE by OFFSET, which must be in the\n\
-                format \"[-][[hh]mm]ss\". The parts of the argument represent the\n\
-                following:\n\n\
-                    -    Make the adjustment negative, moving time backward.\n\
-                    hh   Hours (00-99).\n\
-                    mm   Minutes (00-59).\n\
-                    ss   Seconds (00-59).\n\n\
-                If FILE does not exist, it will be created with adjusted \n\
-                timestamps, unless the -c option is specified.\n\n\
-    -r REFFILE  Use the timestamp of the file specified by the REFFILE argument\n\
-                instead of the current time of day. This option cannot be\n\
-                combined with -t.\n\n\
-                If -A is specified, the adjustment will be applied to the\n\
-                referenced timestamp.\n\n\
-    -t STAMP    Use the timestamp specified by the STAMP argument, which must be\n\
-                in one of the following ISO 8601 basic or extended formats:\n\n\
-                    Calendar date format\n\
-                        YYYYMMDD[Thh[mm[ss[.SSS]]][Z|±hh[mm]]]\n\
-                        YYYY-MM-DD[Thh:mm[:ss[.SSS]][Z|±hh[:mm]]]\n\n\
-                    Ordinal date format\n\
-                        YYYYDDD[Thh[mm[ss[.SSS]]][Z|±hh[mm]]]\n\
-                        YYYY-DDD[Thh:mm[:ss[.SSS]][Z|±hh[:mm]]]\n\n\
-                    Week date format\n\
-                        YYYYWwwD[Thh[mm[ss[.SSS]]][Z|±hh[mm]]]\n\
-                        YYYY-Www-D[Thh:mm[:ss[.SSS]][Z|±hh[:mm]]]\n\n\
-                The parts of the argument represent the following:\n\n\
-                    YYYY    Year (1601-9999).\n\
-                    MM      Month (01 to 12).\n\
-                    D       Day of week (1-7, 1=Monday, 7=Sunday).\n\
-                    DD      Day (01-31).\n\
-                    DDD     Day of year (001-366).\n\
-                    W       Week designator.\n\
-                    ww      Week of year (01-53).\n\
-                    T       Time designator.\n\
-                    hh      Hour of day (00-23).\n\
-                    mm      Minute of hour (00-59).\n\
-                    ss      Second of minute (00-59).\n\
-                    SSS     Millisecond of second (000-999).\n\
-                    Z       UTC designator.\n\
-                    ±       Plus or minus sign preceding UTC offset.\n\n\
-                Date components are validated against calendar rules for the\n\
-                specified year. This means \"DD\" must be valid for the given\n\
-                month and year (e.g., Feb. 29 is only accepted in leap years);\n\
-                \"DDD\" must not exceed 365 in non-leap years; and \"ww\" must not\n\
-                exceed the number of ISO weeks in the specified year.\n\n\
-                If the time is omitted, midnight local time is assumed.\n\n\
-    -h          Display this help information and exit.\n\n\
-    -v          Display version information and exit.\n\n\
-ENVIRONMENT\n\
-    TOUCH_FILE_TIME_FLAGS\n\
-        A semicolon-delimited list of case-insensitive values specifying\n\
-        which timestamps to update by default when no timestamp selection\n\
-        options are specified on the command line.\n\n\
-        Command-line timestamp selection options take precedence over this\n\
-        environment variable. If no timestamp selection options are specified,\n\
-        the environment variable is used. If it is unset, empty, or contains\n\
-        only delimiters, the program's built-in defaults apply.\n\n\
-        Valid values:\n\n\
-            Creation      Equivalent to the -C option.\n\
-            LastAccess    Equivalent to the -a option.\n\
-            LastWrite     Equivalent to the -m option.\n\n\
-        Example:\n\n\
-            TOUCH_FILE_TIME_FLAGS=Creation;LastAccess;LastWrite\n\n\
-REPOSITORY\n\
-    touch is an open-source utility. Its source code is available at\n\
+"SYNTAX\r\n\
+    touch [OPTION]... FILE...\r\n\r\n\
+DESCRIPTION\r\n\
+    Updates the timestamps of each FILE to the current or specified time.\r\n\r\n\
+    A FILE that does not exist is created empty.\r\n\r\n\
+    The -a and -m options are set by default. Refer to the ENVIRONMENT section\r\n\
+    below for information on how to change this behavior.\r\n\r\n\
+OPTIONS\r\n\
+    -C          Change only the creation timestamp. The last access and last\r\n\
+                write timestamps are not affected unless -a and -m options are\r\n\
+                also set.\r\n\r\n\
+    -a          Change only the last access timestamp. The creation and last\r\n\
+                access timestamps are not affected unless -C and -m options are\r\n\
+                also set.\r\n\r\n\
+    -m          Change only the last write timestamp. The creation and last\r\n\
+                write timestamps are not affected unless -C and -a options are\r\n\
+                also set.\r\n\r\n\
+    -c          Do not create FILE if it does not exist.\r\n\r\n\
+    -d          Do not dereference symbolic links. If FILE is a symbolic link,\r\n\
+                its timestamp will be changed rather than that of the file it\r\n\
+                refers to.\r\n\r\n\
+    -A OFFSET   Adjust the timestamps of FILE by OFFSET, which must be in the\r\n\
+                format \"[-][[hh]mm]ss\". The parts of the argument represent the\r\n\
+                following:\r\n\r\n\
+                    -    Make the adjustment negative, moving time backward.\r\n\
+                    hh   Hours (00-99).\r\n\
+                    mm   Minutes (00-59).\r\n\
+                    ss   Seconds (00-59).\r\n\r\n\
+                If FILE does not exist, it will be created with adjusted \r\n\
+                timestamps, unless the -c option is specified.\r\n\r\n\
+    -r REFFILE  Use the timestamp of the file specified by the REFFILE argument\r\n\
+                instead of the current time of day. This option cannot be\r\n\
+                combined with -t.\r\n\r\n\
+                If -A is specified, the adjustment will be applied to the\r\n\
+                referenced timestamp.\r\n\r\n\
+    -t STAMP    Use the timestamp specified by the STAMP argument, which must be\r\n\
+                in one of the following ISO 8601 basic or extended formats:\r\n\r\n\
+                    Calendar date format\r\n\
+                        YYYYMMDD[Thh[mm[ss[.SSS]]][Z|±hh[mm]]]\r\n\
+                        YYYY-MM-DD[Thh:mm[:ss[.SSS]][Z|±hh[:mm]]]\r\n\r\n\
+                    Ordinal date format\r\n\
+                        YYYYDDD[Thh[mm[ss[.SSS]]][Z|±hh[mm]]]\r\n\
+                        YYYY-DDD[Thh:mm[:ss[.SSS]][Z|±hh[:mm]]]\r\n\r\n\
+                    Week date format\r\n\
+                        YYYYWwwD[Thh[mm[ss[.SSS]]][Z|±hh[mm]]]\r\n\
+                        YYYY-Www-D[Thh:mm[:ss[.SSS]][Z|±hh[:mm]]]\r\n\r\n\
+                The parts of the argument represent the following:\r\n\r\n\
+                    YYYY    Year (1601-9999).\r\n\
+                    MM      Month (01 to 12).\r\n\
+                    D       Day of week (1-7, 1=Monday, 7=Sunday).\r\n\
+                    DD      Day (01-31).\r\n\
+                    DDD     Day of year (001-366).\r\n\
+                    W       Week designator.\r\n\
+                    ww      Week of year (01-53).\r\n\
+                    T       Time designator.\r\n\
+                    hh      Hour of day (00-23).\r\n\
+                    mm      Minute of hour (00-59).\r\n\
+                    ss      Second of minute (00-59).\r\n\
+                    SSS     Millisecond of second (000-999).\r\n\
+                    Z       UTC designator.\r\n\
+                    ±       Plus or minus sign preceding UTC offset.\r\n\r\n\
+                Date components are validated against calendar rules for the\r\n\
+                specified year. This means \"DD\" must be valid for the given\r\n\
+                month and year (e.g., Feb. 29 is only accepted in leap years);\r\n\
+                \"DDD\" must not exceed 365 in non-leap years; and \"ww\" must not\r\n\
+                exceed the number of ISO weeks in the specified year.\r\n\r\n\
+                If the time is omitted, midnight local time is assumed.\r\n\r\n\
+    -h          Display this help information and exit.\r\n\r\n\
+    -v          Display version information and exit.\r\n\r\n\
+ENVIRONMENT\r\n\
+    TOUCH_FILE_TIME_FLAGS\r\n\
+        A semicolon-delimited list of case-insensitive values specifying\r\n\
+        which timestamps to update by default when no timestamp selection\r\n\
+        options are specified on the command line.\r\n\r\n\
+        Command-line timestamp selection options take precedence over this\r\n\
+        environment variable. If no timestamp selection options are specified,\r\n\
+        the environment variable is used. If it is unset, empty, or contains\r\n\
+        only delimiters, the program's built-in defaults apply.\r\n\r\n\
+        Valid values:\r\n\r\n\
+            Creation      Equivalent to the -C option.\r\n\
+            LastAccess    Equivalent to the -a option.\r\n\
+            LastWrite     Equivalent to the -m option.\r\n\r\n\
+        Example:\r\n\r\n\
+            TOUCH_FILE_TIME_FLAGS=Creation;LastAccess;LastWrite\r\n\r\n\
+REPOSITORY\r\n\
+    touch is an open-source utility. Its source code is available at\r\n\
     https://github.com/xv/touch-cmd-windows"
 
 #endif // USAGE_H

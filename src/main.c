@@ -85,7 +85,7 @@ static Console console;
  * Prints program usage information.
  */
 static void print_usage_info(void) {
-    console_fprintf(stdout, _T("%s\n"), _T(PROGRAM_USAGE_SUMMARY));
+    console_fprintf(stdout, _T("%s\r\n"), _T(PROGRAM_USAGE_SUMMARY));
 }
 
 /*!
@@ -93,7 +93,7 @@ static void print_usage_info(void) {
  * Prints program version information.
  */
 static void print_version_info(void) {
-    console_fprintf(stdout, _T("touch %s (%s)\n"), _T(VERSION_STR), _T(BUILD_PLAT));
+    console_fprintf(stdout, _T("touch %s (%s)\r\n"), _T(VERSION_STR), _T(BUILD_PLAT));
 }
 
 /*!
@@ -579,7 +579,7 @@ static noreturn void die(bool print_help_hint, const TCHAR *fmt, ...) {
     va_end(args);
 
     if (print_help_hint) {
-        console_fprintf(stderr, _T("Try '%s -h' to show help information.\n"), prog_name);
+        console_fprintf(stderr, _T("Try '%s -h' to show help information.\r\n"), prog_name);
     }
 
     exit(EXIT_FAILURE);
@@ -605,7 +605,7 @@ int _tmain(int argc, TCHAR **argv) {
     int follow_symlinks = true;
 
     if (argc < 2) {
-        die(true, _T("%s: No argument is supplied.\n"), prog_name);
+        die(true, _T("%s: No argument is supplied.\r\n"), prog_name);
     }
 
     int option;
@@ -643,18 +643,18 @@ int _tmain(int argc, TCHAR **argv) {
                 exit(EXIT_SUCCESS);
             default:
                 if (opt_error == GETOPT_ERR_OPT_UNKNOWN) {
-                    die(true, _T("%s: Option -%c is illegal.\n"), prog_name, opt);
+                    die(true, _T("%s: Option -%c is illegal.\r\n"), prog_name, opt);
                 } else if (opt_error == GETOPT_ERR_OPT_REQ_ARG) {
-                    die(true, _T("%s: Option -%c requires an argument.\n"), prog_name, opt);
+                    die(true, _T("%s: Option -%c requires an argument.\r\n"), prog_name, opt);
                 } else {
-                    die(true, _T("%s: Option is missing or the format is invalid.\n"), prog_name);
+                    die(true, _T("%s: Option is missing or the format is invalid.\r\n"), prog_name);
                 }
         }
     }
 
     if (ft_flags == 0 && !load_env_file_time_flags(&ft_flags)) {
         // Better to die loudly here than to quietly override the user's intent
-        die(true, _T("%s: Environment variable '%s' contains an invalid value.\n"),
+        die(true, _T("%s: Environment variable '%s' contains an invalid value.\r\n"),
             prog_name, _T(ENV_FILE_TIME_FLAGS));
     }
     
@@ -663,14 +663,14 @@ int _tmain(int argc, TCHAR **argv) {
     }
 
     if (opt_index == argc) {
-        die(true, _T("%s: Missing file operand.\n"), prog_name);
+        die(true, _T("%s: Missing file operand.\r\n"), prog_name);
     }
 
     if (offset_input) {
         int offset;
 
         if (!parse_hhmmss(offset_input, &offset)) {
-            die(true, _T("%s: Adjustment offset is invalid.\n"), prog_name);
+            die(true, _T("%s: Adjustment offset is invalid.\r\n"), prog_name);
         }
 
         adjustment_seconds = offset;
@@ -678,7 +678,7 @@ int _tmain(int argc, TCHAR **argv) {
 
     // Disallow timestamp inputs for multiple sources as it makes no sense
     if (stamp_input && stamp_ref_file_input) {
-        die(false, _T("%s: Cannot set timestamp from multiple sources.\n"), prog_name);
+        die(false, _T("%s: Cannot set timestamp from multiple sources.\r\n"), prog_name);
     }
 
     FILETIME ft_stamp, *ft_stamp_ptr = NULL;
@@ -686,7 +686,7 @@ int _tmain(int argc, TCHAR **argv) {
 
     if (stamp_input) {
         if (!parse_timestamp_string(stamp_input, &ft_stamp)) {
-            die(true, _T("%s: Timestamp is invalid or not in the expected format.\n"), prog_name);
+            die(true, _T("%s: Timestamp is invalid or not in the expected format.\r\n"), prog_name);
         }
 
         ft_stamp_ptr = &ft_stamp;
@@ -697,9 +697,9 @@ int _tmain(int argc, TCHAR **argv) {
             DWORD err = GetLastError();
 
             if (err == ERROR_FILE_NOT_FOUND || err == ERROR_PATH_NOT_FOUND) {
-                die(false, _T("%s: Reference file does not exist.\n"), prog_name);
+                die(false, _T("%s: Reference file does not exist.\r\n"), prog_name);
             } else {
-                die(false, _T("%s: Reference timestamp could not be retrieved.\n"), prog_name);
+                die(false, _T("%s: Reference timestamp could not be retrieved.\r\n"), prog_name);
             }
         }
 

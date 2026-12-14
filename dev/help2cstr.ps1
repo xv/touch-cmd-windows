@@ -6,11 +6,20 @@ param(
     [string]$InputFile,
 
     [Parameter(Mandatory = $true)]
-    [string]$OutputFile
+    [string]$OutputFile,
+
+    [Parameter(Mandatory = $false)]
+    [validateSet("CRLF", "LF")]
+    [string]$MacroNewlineFormat = "CRLF",
+    
+    [Parameter(Mandatory = $false)]
+    [validateSet("CRLF", "LF")]
+    [string]$OutputFileNewlineFormat = "CRLF"
 )
 
 $headerGuard = "USAGE_H"
-$cdef = "PROGRAM_USAGE_SUMMARY"
+$macroDef = "PROGRAM_USAGE_SUMMARY"
+$macroNewlines = if ($MacroNewlineFormat -eq "CRLF") { "\r\n" } else { "\n" }
 
 $contents = Get-Content $InputFile -Raw -Encoding UTF8
 
@@ -20,7 +29,7 @@ $contents = [Regex]::Replace(
     $contents,
     "`n+", {
         param($match)
-        ("\n" * $match.Value.Length) + "\" + "`n"
+        ($macroNewlines * $match.Value.Length) + "\" + "`n"
     }
 )
 
@@ -30,11 +39,15 @@ $output = @(
     "#ifndef $headerGuard"
     "#define $headerGuard"
     ""
-    "#define $cdef \"
+    "#define $macroDef \"
     "`"$contents`""
     ""
     "#endif // $headerGuard"
 ) -join "`n"
+
+if ($OutputFileNewlineFormat -eq "CRLF") {
+    $output = $output -replace "`r?`n", "`r`n"
+}
 
 [System.IO.File]::WriteAllText(
     $OutputFile,
