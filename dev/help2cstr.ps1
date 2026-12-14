@@ -52,5 +52,5 @@ if ($OutputFileNewlineFormat -eq "CRLF") {
 [System.IO.File]::WriteAllText(
     $OutputFile,
     $output,
-    [System.Text.UTF8Encoding]::new($true)
+    [System.Text.UTF8Encoding]::new($false)
 )

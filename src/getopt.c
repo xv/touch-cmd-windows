@@ -1,4 +1,4 @@
-﻿/* getopt.c
+/* getopt.c
  * Copyright (C) 2023 Jad Altahan (https://github.com/xv)
  *
  * This software may be modified and distributed under the terms
