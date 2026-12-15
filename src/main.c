@@ -604,6 +604,9 @@ int _tmain(int argc, TCHAR **argv) {
     int file_must_exist = false;
     int follow_symlinks = true;
 
+    bool show_help = false;
+    bool show_version = false;
+
     if (argc < 2) {
         die(true, _T("%s: No argument is supplied.\r\n"), prog_name);
     }
@@ -627,8 +630,8 @@ int _tmain(int argc, TCHAR **argv) {
                 follow_symlinks = false;
                 break;
             case 'h':
-                print_usage_info();
-                exit(EXIT_SUCCESS);
+                show_help = true;
+                break;
             case 'm':
                 ft_flags |= FT_WRITE;
                 break;
@@ -639,8 +642,8 @@ int _tmain(int argc, TCHAR **argv) {
                 stamp_input = opt_arg;
                 break;
             case 'v':
-                print_version_info();
-                exit(EXIT_SUCCESS);
+                show_version = true;
+                break;
             default:
                 if (opt_error == GETOPT_ERR_OPT_UNKNOWN) {
                     die(true, _T("%s: Option -%c is illegal.\r\n"), prog_name, opt);
@@ -650,6 +653,16 @@ int _tmain(int argc, TCHAR **argv) {
                     die(true, _T("%s: Option is missing or the format is invalid.\r\n"), prog_name);
                 }
         }
+    }
+
+    if (show_help) {
+        print_usage_info();
+        return EXIT_SUCCESS;
+    }
+
+    if (show_version) {
+        print_version_info();
+        return EXIT_SUCCESS;
     }
 
     if (ft_flags == 0 && !load_env_file_time_flags(&ft_flags)) {
@@ -676,7 +689,7 @@ int _tmain(int argc, TCHAR **argv) {
         adjustment_seconds = offset;
     }
 
-    // Disallow timestamp inputs for multiple sources as it makes no sense
+    // Disallow timestamp input from multiple sources as it makes no sense
     if (stamp_input && stamp_ref_file_input) {
         die(false, _T("%s: Cannot set timestamp from multiple sources.\r\n"), prog_name);
     }
