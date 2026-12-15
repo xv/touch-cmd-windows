@@ -88,6 +88,26 @@ ENVIRONMENT\r\n\
             LastWrite     Equivalent to the -m option.\r\n\r\n\
         Example:\r\n\r\n\
             TOUCH_FILE_TIME_FLAGS=Creation;LastAccess;LastWrite\r\n\r\n\
+EXAMPLES\r\n\
+    Update the last access and last write timestamps of File to the current time\r\n\
+    if it exists:\r\n\r\n\
+        touch -c File\r\n\r\n\
+    Set the last access and last write timestamps of File to May 22, 2026 at\r\n\
+    13:00 local time using calendar date format:\r\n\r\n\
+        touch -t 2026-05-22T13:00 File\r\n\
+        touch -t 20260522T13 File\r\n\r\n\
+    Set the creation, last access and last write timestamps of File to the 142nd\r\n\
+    day of 2026 at 08:15 UTC using ordinal date format:\r\n\r\n\
+        touch -Camt 2026-142T08:15Z File\r\n\
+        touch -Camt 2026142T0815Z File\r\n\r\n\
+    Set the last write timestamp of File to to Friday of week 21 in 2026 at\r\n\
+    09:45 local time using week date format:\r\n\r\n\
+        touch -mt 2026-W21-5T09:45 File\r\n\
+        touch -mt 2026W215T0945 File\r\n\r\n\
+    Move the last access timestamp of File backward by 1m30s:\r\n\r\n\
+        touch -aA -0130 File\r\n\r\n\
+    Copy only the creation timestamp from FileA to FileB:\r\n\r\n\
+        touch -Cr FileA FileB\r\n\r\n\
 REPOSITORY\r\n\
     touch is an open-source utility. Its source code is available at\r\n\
     https://github.com/xv/touch-cmd-windows"

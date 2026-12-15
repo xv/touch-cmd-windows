@@ -112,6 +112,38 @@ ENVIRONMENT
 
             TOUCH_FILE_TIME_FLAGS=Creation;LastAccess;LastWrite
 
+EXAMPLES
+    Update the last access and last write timestamps of File to the current time
+    if it exists:
+
+        touch -c File
+
+    Set the last access and last write timestamps of File to May 22, 2026 at
+    13:00 local time using calendar date format:
+
+        touch -t 2026-05-22T13:00 File
+        touch -t 20260522T13 File
+
+    Set the creation, last access and last write timestamps of File to the 142nd
+    day of 2026 at 08:15 UTC using ordinal date format:
+
+        touch -Camt 2026-142T08:15Z File
+        touch -Camt 2026142T0815Z File
+
+    Set the last write timestamp of File to to Friday of week 21 in 2026 at
+    09:45 local time using week date format:
+
+        touch -mt 2026-W21-5T09:45 File
+        touch -mt 2026W215T0945 File
+
+    Move the last access timestamp of File backward by 1m30s:
+
+        touch -aA -0130 File
+
+    Copy only the creation timestamp from FileA to FileB:
+
+        touch -Cr FileA FileB
+
 REPOSITORY
     touch is an open-source utility. Its source code is available at
     https://github.com/xv/touch-cmd-windows
