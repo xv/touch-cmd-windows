@@ -9,6 +9,9 @@ DESCRIPTION
     The -a and -m options are set by default. Refer to the ENVIRONMENT section
     below for information on how to change this behavior.
 
+    A standalone -- marks the end of option parsing; subsequent arguments are
+    treated as FILE operands.
+
 OPTIONS
     -C          Change only the creation timestamp. The last access and last
                 write timestamps are not affected unless -a and -m options are

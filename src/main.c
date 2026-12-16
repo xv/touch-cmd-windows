@@ -646,9 +646,11 @@ int _tmain(int argc, TCHAR **argv) {
                 break;
             default:
                 if (opt_error == GETOPT_ERR_OPT_UNKNOWN) {
-                    die(true, _T("%s: Option -%c is illegal.\r\n"), prog_name, opt);
-                } else if (opt_error == GETOPT_ERR_OPT_REQ_ARG) {
-                    die(true, _T("%s: Option -%c requires an argument.\r\n"), prog_name, opt);
+                    die(true, _T("%s: Option '-%c' is illegal.\r\n"), prog_name, opt);
+                } else if (opt_error == GETOPT_ERR_LONG_OPT_UNSUPPORTED) {
+                    die(true, _T("%s: Long options are not supported.\r\n"), prog_name);
+                }  else if (opt_error == GETOPT_ERR_OPT_REQ_ARG) {
+                    die(true, _T("%s: Option '-%c' requires an argument.\r\n"), prog_name, opt);
                 } else {
                     die(true, _T("%s: Option is missing or the format is invalid.\r\n"), prog_name);
                 }

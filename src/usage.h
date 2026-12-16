@@ -11,6 +11,8 @@ DESCRIPTION\r\n\
     A FILE that does not exist is created empty.\r\n\r\n\
     The -a and -m options are set by default. Refer to the ENVIRONMENT section\r\n\
     below for information on how to change this behavior.\r\n\r\n\
+    A standalone -- marks the end of option parsing; subsequent arguments are\r\n\
+    treated as FILE operands.\r\n\r\n\
 OPTIONS\r\n\
     -C          Change only the creation timestamp. The last access and last\r\n\
                 write timestamps are not affected unless -a and -m options are\r\n\

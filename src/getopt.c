@@ -20,9 +20,16 @@ int get_opt(int argc, TCHAR *const argv[], const TCHAR *opts) {
             return -1;
         }
 
-        // We got --
-        // We don't process long options in this function
         if (opts_remaining[0] == '-' && opts_remaining[1] == '-') {
+            // Since long-options are not supported in this parser, treat "--"
+            // as an end-of-options marker
+            if (opts_remaining[2] == '\0') {
+                opt_index++;
+                opts_remaining = _T("\0");
+                return -1;
+            }
+
+            opt_error = GETOPT_ERR_LONG_OPT_UNSUPPORTED;
             return '?';
         }
 
