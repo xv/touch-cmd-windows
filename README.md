@@ -32,7 +32,7 @@ You may refer to the [man page](https://man7.org/linux/man-pages/man1/touch.1.ht
 
 Installation
 ------------
-Although there is no traditional installer, each [release](https://github.com/xv/touch-cmd-windows/releases) archive includes the `touch` executable along with a PowerShell script named `config-path.ps1`. This script lets you add or remove the executable's directory from the `PATH` environment variable, allowing `touch` to be invoked from any directory in the terminal.
+Although there is no traditional installer, each [release](https://github.com/xv/touch-windows/releases) archive includes the `touch` executable along with a PowerShell script named `config-path.ps1`. This script lets you add or remove the executable's directory from the `PATH` environment variable, allowing `touch` to be invoked from any directory in the terminal.
 
 Once added to PATH, the `touch` command becomes immediately available without requiring a terminal restart. If the directory is later removed from `PATH`, the command will only be accessible when run from the directory containing the executable.
 

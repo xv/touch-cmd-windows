@@ -112,6 +112,6 @@ EXAMPLES\r\n\
         touch -Cr FileA FileB\r\n\r\n\
 REPOSITORY\r\n\
     touch is an open-source utility. Its source code is available at\r\n\
-    https://github.com/xv/touch-cmd-windows"
+    https://github.com/xv/touch-windows"
 
 #endif // USAGE_H

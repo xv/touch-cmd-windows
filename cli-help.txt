@@ -149,4 +149,4 @@ EXAMPLES
 
 REPOSITORY
     touch is an open-source utility. Its source code is available at
-    https://github.com/xv/touch-cmd-windows
+    https://github.com/xv/touch-windows
