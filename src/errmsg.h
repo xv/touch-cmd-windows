@@ -22,7 +22,7 @@
  * @return
  * System-formatted string containing an error message.
  */
-TCHAR *get_win32_error_msg(unsigned long code);
+TCHAR *get_win32_error_msg(DWORD code);
 
 /*!
  * @brief
