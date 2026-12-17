@@ -607,15 +607,13 @@ int _tmain(int argc, TCHAR **argv) {
     bool show_help = false;
     bool show_version = false;
 
-    if (argc < 2) {
-        die(true, _T("%s: No argument is supplied.\r\n"), prog_name);
-    }
-
+    OptionParser opt_parser = { .index = 1 };
     int option;
-    while ((option = get_opt(argc, argv, _T("A:aCcdhmr:t:v"))) != -1) {
+
+    while ((option = get_opt(&opt_parser, argc, argv, _T("A:aCcdhmr:t:v"))) != -1) {
         switch (option) {
             case 'A':
-                offset_input = opt_arg;
+                offset_input = opt_parser.option_argument;
                 break;
             case 'a':
                 ft_flags |= FT_ACCESS;
@@ -636,21 +634,21 @@ int _tmain(int argc, TCHAR **argv) {
                 ft_flags |= FT_WRITE;
                 break;
             case 'r':
-                stamp_ref_file_input = opt_arg;
+                stamp_ref_file_input = opt_parser.option_argument;
                 break;
             case 't':
-                stamp_input = opt_arg;
+                stamp_input = opt_parser.option_argument;
                 break;
             case 'v':
                 show_version = true;
                 break;
             default:
-                if (opt_error == GETOPT_ERR_OPT_UNKNOWN) {
-                    die(true, _T("%s: Option '-%c' is illegal.\r\n"), prog_name, opt);
-                } else if (opt_error == GETOPT_ERR_LONG_OPT_UNSUPPORTED) {
+                if (opt_parser.error == GETOPT_ERR_LONG_OPT_UNSUPPORTED) {
                     die(true, _T("%s: Long options are not supported.\r\n"), prog_name);
-                }  else if (opt_error == GETOPT_ERR_OPT_REQ_ARG) {
-                    die(true, _T("%s: Option '-%c' requires an argument.\r\n"), prog_name, opt);
+                } else if (opt_parser.error == GETOPT_ERR_OPT_UNKNOWN) {
+                    die(true, _T("%s: Option '-%c' is illegal.\r\n"), prog_name, opt_parser.option);
+                } else if (opt_parser.error == GETOPT_ERR_OPT_REQ_ARG) {
+                    die(true, _T("%s: Option '-%c' requires an argument.\r\n"), prog_name, opt_parser.option);
                 } else {
                     die(true, _T("%s: Option is missing or the format is invalid.\r\n"), prog_name);
                 }
@@ -675,10 +673,6 @@ int _tmain(int argc, TCHAR **argv) {
     
     if (ft_flags == 0) {
         ft_flags = FT_ACCESS | FT_WRITE;
-    }
-
-    if (opt_index == argc) {
-        die(true, _T("%s: Missing file operand.\r\n"), prog_name);
     }
 
     if (offset_input) {
@@ -721,14 +715,18 @@ int _tmain(int argc, TCHAR **argv) {
         ref_stamps_ptr = &ref_stamps;
     }
 
+    if (opt_parser.index == argc) {
+        die(true, _T("%s: Missing file operand.\r\n"), prog_name);
+    }
+
     TimestampOperation op = prepare_timestamp(
         ft_stamp_ptr, ref_stamps_ptr,
         ft_flags, adjustment_seconds);
 
     bool all_ok = true;
 
-    for (; opt_index < argc; opt_index++) {
-        bool ok = touch(argv[opt_index], file_must_exist, follow_symlinks, &op);
+    for (; opt_parser.index < argc; opt_parser.index++) {
+        bool ok = touch(argv[opt_parser.index], file_must_exist, follow_symlinks, &op);
 
         all_ok &= ok;
 
@@ -738,7 +736,7 @@ int _tmain(int argc, TCHAR **argv) {
                 &console, CONSOLE_COLOR_RED,
                 stderr,
                 _T("%s: Could not open '%s' - %s"),
-                prog_name, argv[opt_index], err_msg);
+                prog_name, argv[opt_parser.index], err_msg);
             HeapFree(GetProcessHeap(), 0, err_msg);
         };
     }
