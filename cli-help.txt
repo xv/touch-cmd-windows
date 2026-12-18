@@ -18,11 +18,11 @@ OPTIONS
                 also set.
 
     -a          Change only the last access timestamp. The creation and last
-                access timestamps are not affected unless -C and -m options are
+                write timestamps are not affected unless -C and -m options are
                 also set.
 
     -m          Change only the last write timestamp. The creation and last
-                write timestamps are not affected unless -C and -a options are
+                access timestamps are not affected unless -C and -a options are
                 also set.
 
     -c          Do not create FILE if it does not exist.

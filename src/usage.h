@@ -18,10 +18,10 @@ OPTIONS\r\n\
                 write timestamps are not affected unless -a and -m options are\r\n\
                 also set.\r\n\r\n\
     -a          Change only the last access timestamp. The creation and last\r\n\
-                access timestamps are not affected unless -C and -m options are\r\n\
+                write timestamps are not affected unless -C and -m options are\r\n\
                 also set.\r\n\r\n\
     -m          Change only the last write timestamp. The creation and last\r\n\
-                write timestamps are not affected unless -C and -a options are\r\n\
+                access timestamps are not affected unless -C and -a options are\r\n\
                 also set.\r\n\r\n\
     -c          Do not create FILE if it does not exist.\r\n\r\n\
     -d          Do not dereference symbolic links. If FILE is a symbolic link,\r\n\
