@@ -34,7 +34,7 @@ OPTIONS\r\n\
                     hh   Hours (00-99).\r\n\
                     mm   Minutes (00-59).\r\n\
                     ss   Seconds (00-59).\r\n\r\n\
-                If FILE does not exist, it will be created with adjusted \r\n\
+                If FILE does not exist, it will be created with adjusted\r\n\
                 timestamps, unless the -c option is specified.\r\n\r\n\
     -r REFFILE  Use the timestamp of the file specified by the REFFILE argument\r\n\
                 instead of the current time of day. This option cannot be\r\n\
@@ -91,21 +91,21 @@ ENVIRONMENT\r\n\
         Example:\r\n\r\n\
             TOUCH_FILE_TIME_FLAGS=Creation;LastAccess;LastWrite\r\n\r\n\
 EXAMPLES\r\n\
-    Update the last access and last write timestamps of File to the current time\r\n\
+    Set the last access and last write timestamps of File to the current time,\r\n\
     if it exists:\r\n\r\n\
         touch -c File\r\n\r\n\
     Set the last access and last write timestamps of File to May 22, 2026 at\r\n\
-    13:00 local time using calendar date format:\r\n\r\n\
+    13:00 local time, using calendar date format:\r\n\r\n\
         touch -t 2026-05-22T13:00 File\r\n\
         touch -t 20260522T13 File\r\n\r\n\
-    Set the creation, last access and last write timestamps of File to the 142nd\r\n\
-    day of 2026 at 08:15 UTC using ordinal date format:\r\n\r\n\
+    Set the creation, last access, and last write timestamps of File to the\r\n\
+    142nd day of 2026 at 08:15 UTC, using ordinal date format:\r\n\r\n\
         touch -Camt 2026-142T08:15Z File\r\n\
         touch -Camt 2026142T0815Z File\r\n\r\n\
-    Set the last write timestamp of File to to Friday of week 21 in 2026 at\r\n\
-    09:45 local time using week date format:\r\n\r\n\
-        touch -mt 2026-W21-5T09:45 File\r\n\
-        touch -mt 2026W215T0945 File\r\n\r\n\
+    Set the last write timestamp of File to Friday of week 21 in 2026 at 09:45\r\n\
+    UTC+05:30, using week date format:\r\n\r\n\
+        touch -mt 2026-W21-5T09:45+05:30 File\r\n\
+        touch -mt 2026W215T0945+0530 File\r\n\r\n\
     Move the last access timestamp of File backward by 1m30s:\r\n\r\n\
         touch -aA -0130 File\r\n\r\n\
     Copy only the creation timestamp from FileA to FileB:\r\n\r\n\
